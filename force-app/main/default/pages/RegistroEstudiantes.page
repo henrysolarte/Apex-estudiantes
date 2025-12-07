@@ -1,0 +1,74 @@
+<apex:page controller="EstudianteController">
+    <apex:form >
+        <apex:pageBlock title="📚 REGISTRO DE ESTUDIANTES">
+            
+            <apex:pageMessages />
+            
+            <apex:pageBlockSection title="Agregar/Editar Estudiante" columns="2">
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Nombre:" />
+                    <apex:inputText value="{!nombre}" style="width: 200px;"/>
+                </apex:pageBlockSectionItem>
+                
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Apellido:" />
+                    <apex:inputText value="{!apellido}" style="width: 200px;"/>
+                </apex:pageBlockSectionItem>
+                
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Materia:" />
+                    <apex:inputText value="{!materia}" style="width: 200px;"/>
+                </apex:pageBlockSectionItem>
+                
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Curso:" />
+                    <apex:inputText value="{!curso}" style="width: 200px;"/>
+                </apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+            
+            <apex:pageBlockButtons >
+                <apex:commandButton value="➕ Agregar" action="{!agregarEstudiante}" 
+                                    rendered="{!estudianteId == ''}" 
+                                    style="padding: 8px 15px;"/>
+                <apex:commandButton value="💾 Actualizar" action="{!actualizarEstudiante}" 
+                                    rendered="{!estudianteId != ''}" 
+                                    style="padding: 8px 15px;"/>
+                <apex:commandButton value="🔄 Limpiar" action="{!limpiarCampos}" 
+                                    immediate="true" 
+                                    style="padding: 8px 15px;"/>
+            </apex:pageBlockButtons>
+            
+            <apex:pageBlockSection title="Lista de Estudiantes" columns="1">
+                <apex:pageBlockTable value="{!estudiantes}" var="est">
+                    <apex:column headerValue="Nombre">
+                        <apex:outputText value="{!est.Nombre__c}"/>
+                    </apex:column>
+                    
+                    <apex:column headerValue="Apellido">
+                        <apex:outputText value="{!est.Apellido__c}"/>
+                    </apex:column>
+                    
+                    <apex:column headerValue="Materia">
+                        <apex:outputText value="{!est.Materia__c}"/>
+                    </apex:column>
+                    
+                    <apex:column headerValue="Curso">
+                        <apex:outputText value="{!est.Curso__c}"/>
+                    </apex:column>
+                    
+                    <apex:column headerValue="Acciones">
+                        <apex:commandButton value="✏️ Editar" action="{!editarEstudiante}" reRender="none">
+                            <apex:param name="estudianteId" value="{!est.Id}" assignTo="{!estudianteId}"/>
+                        </apex:commandButton>
+                        &nbsp;
+                        <apex:commandButton value="🗑️ Eliminar" action="{!eliminarEstudiante}" 
+                                          onclick="return confirm('¿Está seguro de eliminar este estudiante?');">
+                            <apex:param name="estudianteId" value="{!est.Id}" assignTo="{!estudianteId}"/>
+                        </apex:commandButton>
+                    </apex:column>
+                </apex:pageBlockTable>
+            </apex:pageBlockSection>
+            
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>
